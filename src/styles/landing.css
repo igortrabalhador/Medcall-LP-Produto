@@ -2393,13 +2393,17 @@ h4 {
 }
 
 @media (max-width: 768px) {
+  :root {
+    --gutter: 28px;
+  }
+
   .sec {
     padding-block: 48px;
   }
 
   .hero.sec {
-    padding-top: 96px;
-    padding-bottom: 44px;
+    padding-top: 114px;
+    padding-bottom: 52px;
   }
 
   .final-sec {
@@ -2419,28 +2423,34 @@ h4 {
     font-size: 0.96rem;
   }
 
-  /* Hero centralizada no mobile + bloco de vídeo compacto */
+  /* Hero centralizada no mobile + título maior + formulário mais abaixo */
+  .hero-grid {
+    gap: 48px;
+  }
+
   .hero-left {
     text-align: center;
     justify-items: center;
-    gap: 14px;
+    gap: 22px;
   }
 
   .hero .h1 {
-    font-size: clamp(1.85rem, 7vw, 2.35rem);
-    line-height: 1.08;
+    font-size: clamp(2.25rem, 8.6vw, 2.85rem);
+    line-height: 1.06;
+    letter-spacing: -0.032em;
   }
 
   .hero-sub {
-    font-size: 0.96rem;
-    max-width: 36ch;
+    font-size: 1.03rem;
+    line-height: 1.5;
+    max-width: 34ch;
   }
 
   .hero-testimonial {
     width: 100%;
-    grid-template-columns: 68px minmax(0, 1fr);
-    gap: 14px;
-    padding: 14px 0 4px;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 0 6px;
     text-align: left;
   }
 
@@ -2460,7 +2470,7 @@ h4 {
 
   /* Formulário compacto */
   .form-card {
-    padding: 20px 16px;
+    padding: 22px 20px;
     border-radius: 20px;
   }
 
@@ -2723,10 +2733,17 @@ h4 {
 
   .sticky-mobile {
     display: block;
+    padding-inline: var(--gutter);
   }
 
   .site-footer {
     padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --gutter: 22px;
   }
 }
 
