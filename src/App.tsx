@@ -1,23 +1,20 @@
 import { useState } from "react";
+import { ComparisonTable } from "./components/ComparisonTable";
 import { DiagnosticForm } from "./components/DiagnosticForm";
 import { FaqAccordion } from "./components/FaqAccordion";
 import { Header } from "./components/Header";
 import { HeroVideoSlot } from "./components/HeroVideoSlot";
 import {
   ArrowDiagonalIcon,
-  CheckIcon,
-  CloseXIcon,
   PlayIcon,
   SectionBadge,
 } from "./components/Icons";
 import { PrivacyModal } from "./components/PrivacyModal";
 import { ReportPreview } from "./components/ReportPreview";
-import { SurgicalJourney } from "./components/SurgicalJourney";
 import { VideoModal, type ActiveVideo } from "./components/VideoModal";
 import {
-  FIT_CRITERIA,
   ONBOARDING_STEPS,
-  PAIN_ITEMS,
+  PROJECT_PILLARS,
   TESTIMONIAL_SLOTS,
   type TestimonialSlot,
 } from "./config/content";
@@ -93,7 +90,7 @@ export function App() {
       <Header />
 
       <main id="conteudo-principal">
-        {/* 1. Topo (Primeira tela) */}
+        {/* Bloco 1. Topo */}
         <section className="sec dark hero" id="topo">
           <div className="hero-glow" id="heroGlow" aria-hidden="true" />
           <div className="wrap hero-grid">
@@ -106,8 +103,7 @@ export function App() {
               </h1>
 
               <p className="hero-sub hero-enter hero-enter-d1">
-                Documentação, autorizações, agendamentos e acompanhamento,{" "}
-                <b>com o seu padrão.</b>
+                Pare de ser um médico amador entregando seus pacientes para quem não tem estrutura.
               </p>
 
               <div className="hero-enter hero-enter-d2">
@@ -124,53 +120,68 @@ export function App() {
           </div>
         </section>
 
-        {/* 2. A dor (Reconhecimento) */}
-        <section className="sec light" id="dor">
+        {/* Bloco 2. Médico amador x médico com a Medcall */}
+        <section className="sec light" id="comparativo">
           <div className="wrap">
             <div className="sec-head">
-              <SectionBadge>Reconhecimento</SectionBadge>
+              <SectionBadge>Comparativo</SectionBadge>
               <h2 className="h2">
-                Entre a indicação e o centro cirúrgico,{" "}
-                <span className="gt">algo se perde.</span>
+                Médico amador x{" "}
+                <span className="gt">médico com a Medcall.</span>
               </h2>
             </div>
 
-            <div className="pain-grid">
-              {PAIN_ITEMS.map((item) => (
-                <article className="pain-item" key={item.num}>
-                  <div className="pain-top">
-                    <span className="pain-num">{item.num}</span>
-                    <h3>{item.title}</h3>
-                  </div>
-                  <p>{item.description}</p>
+            <ComparisonTable />
+          </div>
+        </section>
+
+        {/* Bloco 3. Um projeto para estruturar a jornada do seu paciente cirúrgico */}
+        <section className="sec dark-flat" id="projeto">
+          <div className="wrap">
+            <div className="sec-head">
+              <SectionBadge>Concierge Cirúrgico</SectionBadge>
+              <h2 className="h2">
+                Um projeto para estruturar{" "}
+                <span className="gt">a jornada do seu paciente cirúrgico.</span>
+              </h2>
+              <p className="project-duration">Projeto com duração de seis meses.</p>
+            </div>
+
+            <div className="pillars-grid">
+              {PROJECT_PILLARS.map((pillar, idx) => (
+                <article
+                  key={pillar.id}
+                  className={`pillar-card ${
+                    pillar.highlight ? "pillar-card-green" : "pillar-card-dark"
+                  } ${idx < 2 ? "pillar-card-featured" : ""}`}
+                >
+                  <span className="pillar-num">{pillar.num}</span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.description}</p>
                 </article>
               ))}
             </div>
-          </div>
-        </section>
 
-        {/* 3. Como funciona (Bloco central) */}
-        <section className="sec dark-flat" id="jornada">
-          <div className="wrap">
-            <div className="sec-head">
-              <SectionBadge>Como funciona</SectionBadge>
-              <h2 className="h2">
-                A jornada do seu paciente,{" "}
-                <span className="gt">etapa por etapa.</span>
-              </h2>
+            <div className="project-footer-note">
+              <p>
+                A equipe atua em seu nome, com o tom e os protocolos aprovados por você.
+              </p>
+              <a className="btn btn-primary" href="#agendar" data-magnetic>
+                Quero agendar minha reunião
+                <ArrowDiagonalIcon />
+              </a>
             </div>
-
-            <SurgicalJourney />
           </div>
         </section>
 
-        {/* 4. Como começa (Reduz o medo) */}
+        {/* Bloco 4. Como começa */}
         <section className="sec light" id="como-comeca">
           <div className="wrap">
             <div className="sec-head">
               <SectionBadge>Como começa</SectionBadge>
               <h2 className="h2">
-                Da reunião à <span className="gt">operação rodando.</span>
+                Da reunião de diagnóstico à{" "}
+                <span className="gt">operação acompanhada.</span>
               </h2>
             </div>
 
@@ -192,7 +203,8 @@ export function App() {
 
             <div className="start-banner">
               <p>
-                <span className="gt">Você aprova os protocolos</span> e continua no comando.
+                <span className="gt">Você aprova os protocolos,</span> a decisão clínica é sempre
+                sua e os dados dos pacientes são tratados conforme a LGPD.
               </p>
               <a className="btn btn-primary" href="#agendar" data-magnetic>
                 Agendar diagnóstico
@@ -202,54 +214,11 @@ export function App() {
           </div>
         </section>
 
-        {/* 5. Para quem é (Filtro) */}
-        <section className="sec dark" id="para-quem">
+        {/* Bloco 5. Provas (Depoimentos + Portal 24h + Sócias) */}
+        <section className="sec dark" id="provas">
           <div className="wrap">
             <div className="sec-head">
-              <SectionBadge>Para quem é</SectionBadge>
-              <h2 className="h2">
-                Estrutura pensada para quem tem{" "}
-                <span className="gt">rotina cirúrgica ativa.</span>
-              </h2>
-            </div>
-
-            <div className="fit-grid">
-              <div className="fit-col fit-yes">
-                <span className="eyebrow">É para você se</span>
-                <ul>
-                  {FIT_CRITERIA.yes.map((item) => (
-                    <li key={item}>
-                      <span className="fit-mark fit-mark-yes" aria-hidden="true">
-                        <CheckIcon />
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="fit-col fit-no">
-                <span className="eyebrow">Ainda não é para você se</span>
-                <ul>
-                  {FIT_CRITERIA.no.map((item) => (
-                    <li key={item}>
-                      <span className="fit-mark fit-mark-no" aria-hidden="true">
-                        <CloseXIcon />
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 6. Prova (Depoimentos + Hospitais + Exemplo de Relatório) */}
-        <section className="sec light" id="prova">
-          <div className="wrap">
-            <div className="sec-head">
-              <SectionBadge>Prova</SectionBadge>
+              <SectionBadge>Provas</SectionBadge>
               <h2 className="h2">
                 Médicos que já operam com a{" "}
                 <span className="gt">jornada organizada.</span>
@@ -266,103 +235,72 @@ export function App() {
               ))}
             </div>
 
-            <div className="proof-strip">
-              <div className="hospitals-card">
-                <span className="eyebrow" style={{ color: "var(--green-deep)" }}>
-                  Hospitais e operadoras
-                </span>
-                <h3>Hospitais autorizados</h3>
-                <p>
-                  Não temos restrição de hospital nem de operadora. Abaixo ficam os logotipos
-                  institucionais após autorização formal de uso de marca.
-                </p>
-                <div className="hospital-slots" aria-label="Espaços reservados para logos de hospitais autorizados">
-                  <div className="hospital-slot">Logo hospital autorizado 1</div>
-                  <div className="hospital-slot">Logo hospital autorizado 2</div>
-                  <div className="hospital-slot">Logo hospital autorizado 3</div>
-                  <div className="hospital-slot">Logo hospital autorizado 4</div>
-                </div>
-              </div>
-
+            <div className="portal-showcase">
               <ReportPreview />
             </div>
-          </div>
-        </section>
 
-        {/* 7. Quem está por trás (Confiança) */}
-        <section className="sec dark-flat" id="quem-somos">
-          <div className="wrap founders-grid">
-            <div className="founders-pics">
-              <figure className="founder-card">
-                <div className="founder-photo-wrap">
-                  <img
-                    src={asset("assets/img/sarah.jpg")}
-                    alt="Sarah Maia, fundadora da MedCall"
-                    width={800}
-                    height={1245}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption>
-                  <b>Sarah Maia</b>
-                  <span>Fundadora · Comercial e jornada do paciente</span>
-                </figcaption>
-              </figure>
+            <div className="founders-band">
+              <div className="founders-pics">
+                <figure className="founder-card">
+                  <div className="founder-photo-wrap">
+                    <img
+                      src={asset("assets/img/sarah.jpg")}
+                      alt="Sarah Maia, fundadora da MedCall"
+                      width={800}
+                      height={1245}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption>
+                    <b>Sarah Maia</b>
+                    <span>Fundadora · Comercial e jornada do paciente</span>
+                  </figcaption>
+                </figure>
 
-              <figure className="founder-card">
-                <div className="founder-photo-wrap">
-                  <img
-                    src={asset("assets/img/danila.jpg")}
-                    alt="Danila Maia, cofundadora da MedCall"
-                    width={800}
-                    height={1200}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption>
-                  <b>Danila Maia</b>
-                  <span>Cofundadora · Gestão financeira e jurídica</span>
-                </figcaption>
-              </figure>
-            </div>
+                <figure className="founder-card">
+                  <div className="founder-photo-wrap">
+                    <img
+                      src={asset("assets/img/danila.jpg")}
+                      alt="Danila Maia, cofundadora da MedCall"
+                      width={800}
+                      height={1200}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption>
+                    <b>Danila Maia</b>
+                    <span>Cofundadora · Gestão financeira e jurídica</span>
+                  </figcaption>
+                </figure>
+              </div>
 
-            <div className="founders-copy">
-              <SectionBadge>Quem está por trás</SectionBadge>
-              <h2 className="h2">
-                Quem cuida da jornada <span className="gt">do seu paciente.</span>
-              </h2>
-              <p className="lede">
-                A MedCall existe para devolver tempo ao médico cirurgião, conduzindo os bastidores
-                da jornada do paciente com inteligência invisível e presença humana.
-              </p>
-              <p className="lede">
-                Você cuida de vidas e das decisões clínicas. Nossa equipe assume documentação,
-                autorizações, agendamentos e acompanhamento no seu padrão.
-              </p>
-
-              <div className="founders-list">
-                <p>
-                  <b>Sarah Maia:</b> lidera a estrutura comercial, o atendimento humanizado ao
-                  paciente e os indicadores de conversão e jornada.
-                </p>
-                <p>
-                  <b>Danila Maia:</b> advogada, lidera a governança de processos, protocolos
-                  documentais e a gestão financeira da operação.
+              <div className="founders-copy">
+                <span className="eyebrow" style={{ color: "var(--green-text)" }}>
+                  Quem está por trás
+                </span>
+                <h3 className="h2" style={{ fontSize: "clamp(1.65rem, 1.2rem + 1.4vw, 2.3rem)" }}>
+                  Presença humana por trás de{" "}
+                  <span className="gt">cada etapa cirúrgica.</span>
+                </h3>
+                <p className="lede">
+                  A MedCall atua nos bastidores para devolver tempo ao cirurgião, conduzindo a
+                  jornada do paciente com método, portal 24 horas e padrão de atendimento aprovado
+                  por você.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 8. Dúvidas (Objeções) */}
+        {/* Bloco 6. Perguntas frequentes */}
         <section className="sec light" id="duvidas">
           <div className="wrap faq-grid">
             <div className="faq-sticky">
               <SectionBadge>Dúvidas</SectionBadge>
               <h2 className="h2">
-                Perguntas sobre a <span className="gt">operação no dia a dia.</span>
+                Perguntas <span className="gt">frequentes.</span>
               </h2>
               <p className="lede">
                 Respostas diretas sobre como a equipe atua junto ao seu consultório, secretária e
@@ -374,8 +312,8 @@ export function App() {
           </div>
         </section>
 
-        {/* 9. Chamada final + Footer */}
-        <section className="sec dark final-sec" id="agendar">
+        {/* Bloco 7. Chamada final + Footer */}
+        <section className="sec dark-flat final-sec" id="agendar">
           <div className="wrap">
             <div className="final-grid">
               <div className="final-copy">
@@ -384,7 +322,7 @@ export function App() {
                   Agende sua reunião <span className="gt">de diagnóstico.</span>
                 </h2>
                 <p className="lede">
-                  Veja exatamente o que acontece depois de enviar o formulário:
+                  Veja o que acontece após enviar os seus dados:
                 </p>
 
                 <ul className="next-steps-list">
@@ -410,8 +348,8 @@ export function App() {
                     <div>
                       <strong>Duração da reunião</strong>
                       <span>
-                        Cerca de 30 minutos para entender sua rotina, seus hospitais e desenhar o
-                        fluxo ideal.
+                        Cerca de 30 minutos para mapear sua rotina cirúrgica, hospitais e fluxo
+                        ideal.
                       </span>
                     </div>
                   </li>

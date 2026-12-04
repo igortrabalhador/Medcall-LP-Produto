@@ -23,15 +23,15 @@ export function ReportPreview() {
     <div className="report-card">
       <div className="report-head">
         <div>
-          <h3>Exemplo de relatório periódico</h3>
+          <h3>Exemplo do portal de acompanhamento 24 horas</h3>
           <p className="micro" style={{ margin: "4px 0 0" }}>
-            Visão semanal com status das cirurgias e pendências da operação.
+            Você acompanha cada paciente a qualquer momento, com status das cirurgias e pendências.
           </p>
         </div>
-        <span className="report-label">Modelo ilustrativo · Dados anonimizados</span>
+        <span className="report-label">Exemplo ilustrativo · Dados fictícios</span>
       </div>
 
-      <div className="report-filters" role="group" aria-label="Filtrar casos do relatório">
+      <div className="report-filters" role="group" aria-label="Filtrar casos do portal">
         {FILTERS.map((f) => (
           <button
             key={f.key}

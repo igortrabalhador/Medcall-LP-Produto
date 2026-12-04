@@ -1,9 +1,14 @@
-export interface JourneyStage {
+export interface ComparisonRow {
+  amateur: string;
+  medcall: string;
+}
+
+export interface ProjectPillar {
   id: string;
-  number: string;
+  num: string;
   title: string;
-  medcallDoes: string;
-  doctorStopsDoing: string;
+  description: string;
+  highlight?: boolean;
 }
 
 export interface TestimonialSlot {
@@ -33,10 +38,6 @@ export interface FaqItem {
   closing?: string;
 }
 
-/**
- * Configuracao de integracao do formulario e midias reais.
- * Preencha `formWebhookUrl` quando o endpoint do CRM estiver pronto.
- */
 export const CLIENT_CONFIG = {
   formWebhookUrl: "",
   heroVideoSrc: "assets/video/dr-joao-pedro-andrade.mp4",
@@ -48,10 +49,10 @@ export const CLIENT_CONFIG = {
 };
 
 export const NAV_LINKS = [
-  { href: "#dor", label: "O desafio" },
-  { href: "#jornada", label: "Como funciona" },
-  { href: "#como-comeca", label: "Implantação" },
-  { href: "#para-quem", label: "Para quem é" },
+  { href: "#comparativo", label: "Comparativo" },
+  { href: "#projeto", label: "O projeto" },
+  { href: "#como-comeca", label: "Como começa" },
+  { href: "#provas", label: "Provas" },
   { href: "#duvidas", label: "Dúvidas" },
 ];
 
@@ -63,159 +64,115 @@ export const FORM_OPTIONS = {
     "Mais de 30 cirurgias por mês",
   ],
   monthlyRevenue: [
-    "Até R$ 50 mil por mês",
-    "R$ 50 mil a R$ 150 mil por mês",
-    "R$ 150 mil a R$ 300 mil por mês",
-    "Acima de R$ 300 mil por mês",
+    "Até R$ 50 mil",
+    "R$ 50 a 100 mil",
+    "R$ 100 a 200 mil",
+    "R$ 200 a 500 mil",
+    "Acima de R$ 500 mil",
   ],
   startTimeline: [
     "Imediatamente",
-    "Nos próximos 30 dias",
-    "Em 2 a 3 meses",
-    "Estou apenas conhecendo",
+    "Em até 30 dias",
+    "Em 1 a 3 meses",
+    "Ainda estou avaliando",
   ],
 };
 
-export const PAIN_ITEMS = [
+export const COMPARISON_ROWS: ComparisonRow[] = [
   {
-    num: "01",
-    title: "Autorização que demora",
-    description:
-      "Guias paradas na operadora ou no hospital sem cobrança ativa atrasam o mapa cirúrgico e esfriam a decisão do paciente.",
+    amateur: "Pacientes geridos por secretárias e instrumentadoras, sem estrutura",
+    medcall: "Profissional especializado atendendo seus pacientes dentro do fluxo",
   },
   {
-    num: "02",
-    title: "Paciente que some antes da data",
-    description:
-      "Entre o consultório e a internação, o paciente fica sem acompanhamento próximo, adia exames ou desiste sem avisar.",
+    amateur: "Sem fluxo definido, cada paciente de um jeito",
+    medcall: "Fluxo padronizado, da indicação ao pós-operatório",
   },
   {
-    num: "03",
-    title: "Documento incompleto cancela cirurgia",
-    description:
-      "Um pedido médico fora do padrão, termo ausente ou exame vencido trava o procedimento na véspera do centro cirúrgico.",
+    amateur: "Sem processo e sem métrica",
+    medcall: "Processo e indicadores em cada etapa",
   },
   {
-    num: "04",
-    title: "Secretária sobrecarregada",
-    description:
-      "A equipe do consultório divide atenção entre recepção, agenda clínica e burocracia hospitalar, sem sistema nem rotina dedicada.",
+    amateur: "Funil sem estrutura, paciente que some antes da cirurgia",
+    medcall: "Funil organizado, do primeiro contato ao pós-cirúrgico",
+  },
+  {
+    amateur: "Paciente chamando no WhatsApp pessoal do médico",
+    medcall: "Número de atendimento próprio para os pacientes cirúrgicos",
+  },
+  {
+    amateur: "Cirurgias que se perdem sem você saber",
+    medcall: "Portal de acompanhamento 24 horas",
+  },
+  {
+    amateur: "Dinheiro parado entre a indicação e a cirurgia",
+    medcall: "Mais previsibilidade de cirurgias",
   },
 ];
 
-export const JOURNEY_STAGES: JourneyStage[] = [
+export const PROJECT_PILLARS: ProjectPillar[] = [
   {
-    id: "indicacao",
-    number: "01",
-    title: "Indicação",
-    medcallDoes:
-      "Recebe a indicação cirúrgica logo após a consulta, inicia o contato no seu padrão de atendimento e orienta o paciente sobre os próximos passos.",
-    doctorStopsDoing:
-      "Você deixa de depender de recados soltos no WhatsApp para saber quem realmente decidiu operar.",
+    id: "funil-organizado",
+    num: "01",
+    title: "Funil organizado.",
+    description:
+      "Estruturação de todo o funil da sua cirurgia, do primeiro contato ao pós-cirúrgico, com gestão personalizada para o seu perfil.",
   },
   {
-    id: "documentos-exames",
-    number: "02",
-    title: "Documentos e exames",
-    medcallDoes:
-      "Envia o checklist completo, confere pedidos, laudos, termos de consentimento e validade dos exames pré-operatórios.",
-    doctorStopsDoing:
-      "Você deixa de conferir documento por documento ou descobrir pendências na semana da cirurgia.",
+    id: "jornada-organizada",
+    num: "02",
+    title: "Jornada organizada.",
+    description:
+      "Protocolos, documentação, autorização, agendamento e pós-operatório, com os fluxos dos hospitais onde você atende pacientes particulares.",
+    highlight: true,
   },
   {
-    id: "autorizacao",
-    number: "03",
-    title: "Autorização",
-    medcallDoes:
-      "Protocola a solicitação junto ao hospital e à operadora, acompanha prazos e cobra retornos até a liberação formal da guia.",
-    doctorStopsDoing:
-      "Você e sua equipe param de perder horas em ligações e retornos repetidos com convênios.",
+    id: "estrutura-organizada",
+    num: "03",
+    title: "Estrutura organizada.",
+    description:
+      "Processos, indicadores e rotina de acompanhamento, com número de atendimento próprio.",
   },
   {
-    id: "agendamento",
-    number: "04",
-    title: "Agendamento",
-    medcallDoes:
-      "Alinha data de centro cirúrgico, equipe envolvida, reserva de materiais e confirma todos os detalhes com o paciente.",
-    doctorStopsDoing:
-      "Você deixa de conciliar manualmente horários de hospital, paciente e equipe auxiliar.",
+    id: "profissional-especializado",
+    num: "04",
+    title: "Profissional especializado.",
+    description:
+      "Equipe estruturada para atender seus pacientes cirúrgicos de segunda a sexta.",
   },
   {
-    id: "pre-operatorio",
-    number: "05",
-    title: "Pré-operatório",
-    medcallDoes:
-      "Acompanha risco cirúrgico, orientações de jejum, medicações e confirma a presença do paciente antes da internação.",
-    doctorStopsDoing:
-      "Você reduz cancelamentos de última hora por preparo incompleto ou falta de orientação.",
-  },
-  {
-    id: "cirurgia-alta",
-    number: "06",
-    title: "Cirurgia e alta",
-    medcallDoes:
-      "Monitora o fluxo administrativo da internação à alta hospitalar e garante o registro organizado de cada etapa.",
-    doctorStopsDoing:
-      "Você entra e sai do centro cirúrgico focado apenas no ato médico e no cuidado clínico.",
-  },
-  {
-    id: "pos-operatorio",
-    number: "07",
-    title: "Pós-operatório",
-    medcallDoes:
-      "Mantém contato programado no seu nome para checar adesão às orientações, dúvidas administrativas e encaminhar alertas clínicos a você.",
-    doctorStopsDoing:
-      "Você deixa de responder mensagens repetitivas de rotina enquanto atende ou opera.",
-  },
-  {
-    id: "retorno",
-    number: "08",
-    title: "Retorno",
-    medcallDoes:
-      "Agenda e confirma as consultas de revisão pós-operatória e fecha o ciclo da jornada no relatório periódico.",
-    doctorStopsDoing:
-      "Você não perde o acompanhamento do paciente depois da alta nem a visibilidade do ciclo completo.",
+    id: "portal-24h",
+    num: "05",
+    title: "Portal 24 horas.",
+    description: "Você acompanha cada paciente a qualquer momento.",
   },
 ];
 
 export const ONBOARDING_STEPS = [
   {
     num: "1",
-    title: "Reunião de diagnóstico",
+    title: "Reunião de diagnóstico.",
     description:
-      "Mapeamos seu volume cirúrgico, os hospitais em que atua e onde os pacientes estão parando hoje.",
+      "Conversamos sobre sua rotina cirúrgica, seus hospitais e onde hoje os pacientes se perdem.",
   },
   {
     num: "2",
-    title: "Desenho do fluxo",
+    title: "Desenho do fluxo.",
     description:
-      "Definimos juntos o tom de comunicação, os protocolos de cada etapa e os momentos em que você deve ser acionado.",
+      "Mapeamos a jornada com você, definimos protocolos e o tom de comunicação.",
   },
   {
     num: "3",
-    title: "Implantação",
+    title: "Implantação.",
     description:
-      "Estruturamos os canais de comunicação, o portal de acompanhamento e integramos a rotina sem trocar seu sistema atual.",
+      "Configuramos o fluxo, o portal e o número de atendimento conforme o cronograma definido no diagnóstico.",
   },
   {
     num: "4",
-    title: "Operação acompanhada",
+    title: "Operação acompanhada.",
     description:
-      "Nossa equipe assume a condução diária em seu nome e entrega relatórios periódicos com cirurgias e pendências.",
+      "A equipe assume a jornada e você acompanha pelo portal e por relatório periódico.",
   },
 ];
-
-export const FIT_CRITERIA = {
-  yes: [
-    "Opera com frequência",
-    "Atua em um ou mais hospitais",
-    "Quer sair do operacional",
-  ],
-  no: [
-    "Opera de forma eventual",
-    "Quer só agendamento",
-  ],
-};
 
 export const TESTIMONIAL_SLOTS: TestimonialSlot[] = [
   {
@@ -244,32 +201,32 @@ export const TESTIMONIAL_SLOTS: TestimonialSlot[] = [
 
 export const SAMPLE_REPORT_CASES: ReportCase[] = [
   {
-    id: "Caso #01",
-    stage: "Etapa 3/8 · Autorização",
+    id: "Paciente #01",
+    stage: "Etapa 3 · Autorização",
     status: "autorizacao",
     statusLabel: "Em autorização",
     nextAction: "Cobrança de retorno agendada junto à operadora",
   },
   {
-    id: "Caso #02",
-    stage: "Etapa 2/8 · Documentos e exames",
+    id: "Paciente #02",
+    stage: "Etapa 2 · Documentos e exames",
     status: "pendencia",
     statusLabel: "Com pendência",
     nextAction: "Aguardando envio do risco cirúrgico pelo paciente",
   },
   {
-    id: "Caso #03",
-    stage: "Etapa 5/8 · Pré-operatório",
+    id: "Paciente #03",
+    stage: "Etapa 5 · Pré-operatório",
     status: "confirmada",
     statusLabel: "Confirmada",
-    nextAction: "Guia liberada, orientações de jejum enviadas",
+    nextAction: "Guia liberada, orientações pré-operatórias enviadas",
   },
   {
-    id: "Caso #04",
-    stage: "Etapa 4/8 · Agendamento",
+    id: "Paciente #04",
+    stage: "Etapa 4 · Agendamento",
     status: "confirmada",
     statusLabel: "Confirmada",
-    nextAction: "Mapa cirúrgico reservado e paciente confirmado",
+    nextAction: "Horário reservado no hospital e paciente confirmado",
   },
 ];
 

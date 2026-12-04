@@ -971,340 +971,169 @@ h4 {
 }
 
 /* ==========================================================================
-   02 · A dor (Light, Architectural 2x2 Grid)
+   02 · Comparativo: Médico amador x médico com a Medcall (Light)
    ========================================================================== */
-.pain-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--line-light);
-  border-left: 1px solid var(--line-light);
-  background: #ffffff;
+.comp-wrap {
   border-radius: var(--r-xl);
   overflow: hidden;
+  border: 1px solid var(--line-light);
   box-shadow: var(--shadow-card);
+  background: #ffffff;
 }
 
-.pain-item {
-  padding: clamp(26px, 3.2vw, 40px);
-  border-right: 1px solid var(--line-light);
-  border-bottom: 1px solid var(--line-light);
+.comp-head {
   display: grid;
-  gap: 12px;
-  align-content: start;
-  transition: background-color 180ms var(--ease-color);
+  grid-template-columns: 1fr 1fr;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .pain-item:hover {
-    background: var(--paper);
-  }
-}
-
-.pain-top {
-  display: grid;
-  gap: 10px;
-}
-
-.pain-num {
+.comp-col-title {
+  padding: 18px clamp(20px, 2.8vw, 32px);
   font-size: var(--t-micro);
   font-weight: 700;
   letter-spacing: var(--track-eyebrow);
-  color: var(--green-deep);
-  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
 }
 
-.pain-item h3 {
-  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--text-dark);
+.comp-col-alert {
+  background: #f9eaea;
+  color: #8f1d24;
+  border-bottom: 1px solid #eccaca;
 }
 
-.pain-item p {
-  margin: 0;
-  font-size: var(--t-body);
-  line-height: 1.55;
+.comp-col-medcall {
+  background: #022228;
+  color: var(--lime);
+  border-bottom: 1px solid rgba(115, 225, 120, 0.25);
+}
+
+.comp-rows {
+  display: grid;
+}
+
+.comp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.comp-row + .comp-row .comp-cell-alert {
+  border-top: 1px solid var(--line-light);
+}
+
+.comp-row + .comp-row .comp-cell-medcall {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.comp-cell {
+  padding: 18px clamp(20px, 2.8vw, 32px);
+  display: grid;
+  gap: 6px;
+  align-content: center;
+}
+
+.comp-cell-alert {
+  background: #fdf6f6;
   color: var(--body-dark);
 }
 
-/* ==========================================================================
-   03 · Como funciona (Dark, 8-step interactive surgical journey)
-   ========================================================================== */
-.journey-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-.journey-mode-btn {
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: var(--r-pill);
-  border: 1px solid rgba(115, 225, 120, 0.35);
-  background: rgba(66, 208, 165, 0.1);
-  color: var(--lime);
-  font-size: var(--t-small);
-  font-weight: 700;
-  transition: background-color 160ms var(--ease-color), transform 140ms var(--ease-out);
-}
-
-.journey-mode-btn:active {
-  transform: scale(0.97);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .journey-mode-btn:hover {
-    background: rgba(66, 208, 165, 0.18);
-  }
-}
-
-.journey-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 22px;
-}
-
-.journey-tab {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 60px;
-  padding: 12px 16px;
-  border-radius: var(--r-lg);
-  border: 1px solid var(--line-dark);
-  background: rgba(2, 34, 40, 0.65);
-  color: var(--on-dark-body);
-  text-align: left;
-  transition:
-    background-color 180ms var(--ease-color),
-    border-color 180ms var(--ease-color),
-    transform 150ms var(--ease-out);
-}
-
-.journey-tab:active {
-  transform: scale(0.98);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .journey-tab:hover:not([aria-selected="true"]) {
-    border-color: rgba(115, 225, 120, 0.4);
-    color: #ffffff;
-  }
-}
-
-.journey-tab[aria-selected="true"] {
-  background: var(--green-solid);
-  border-color: transparent;
-  color: var(--petrol);
-  box-shadow: 0 14px 30px -14px rgba(88, 221, 139, 0.65);
-}
-
-.journey-tab-num {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  background: rgba(255, 255, 255, 0.09);
-  color: var(--green-text);
-}
-
-.journey-tab[aria-selected="true"] .journey-tab-num {
-  background: var(--petrol);
-  color: var(--lime);
-}
-
-.journey-tab-label {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-/* Active Stage Panel (2 rows: what Medcall does vs what doctor stops doing) */
-.journey-panel {
-  border-radius: var(--r-xl);
-  background: var(--petrol);
-  border: 1px solid rgba(66, 208, 165, 0.25);
-  padding: clamp(24px, 3vw, 36px);
-  display: grid;
-  gap: 22px;
-}
-
-.journey-panel-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line-dark);
-}
-
-.journey-panel-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.journey-step-badge {
-  padding: 5px 12px;
-  border-radius: var(--r-pill);
-  background: var(--grad-fin-diag);
-  color: var(--petrol);
-  font-size: var(--t-micro);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.journey-panel-nav {
-  display: flex;
-  gap: 8px;
-}
-
-.journey-nav-btn {
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--line-dark-strong);
-  background: rgba(255, 255, 255, 0.04);
-  color: #ffffff;
-  font-size: var(--t-small);
-  font-weight: 700;
-  transition: background-color 160ms var(--ease-color), transform 140ms var(--ease-out);
-}
-
-.journey-nav-btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .journey-nav-btn:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.12);
-  }
-}
-
-.journey-two-rows {
-  display: grid;
-  gap: 12px;
-}
-
-.journey-row {
-  display: grid;
-  grid-template-columns: 230px 1fr;
-  gap: 18px;
-  align-items: center;
-  padding: 20px 22px;
-  border-radius: var(--r-lg);
-}
-
-.journey-row-medcall {
-  background: rgba(66, 208, 165, 0.1);
-  border: 1px solid rgba(115, 225, 120, 0.28);
-}
-
-.journey-row-doctor {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--line-dark);
-}
-
-.journey-row-tag {
-  font-size: var(--t-micro);
-  font-weight: 700;
-  letter-spacing: var(--track-eyebrow);
-  text-transform: uppercase;
-}
-
-.journey-row-medcall .journey-row-tag {
-  color: var(--green-text);
-}
-
-.journey-row-doctor .journey-row-tag {
-  color: var(--on-dark-muted);
-}
-
-.journey-row p {
-  margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.5;
+.comp-cell-medcall {
+  background: #022228;
   color: #ffffff;
 }
 
-/* All-steps view */
-.journey-all-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.journey-all-card {
-  border-radius: var(--r-lg);
-  background: var(--petrol);
-  border: 1px solid var(--line-dark);
-  padding: 22px;
-  display: grid;
-  gap: 12px;
-}
-
-.journey-all-card h3 {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--green-text);
-}
-
-.journey-all-card dl {
-  margin: 0;
-  display: grid;
-  gap: 10px;
-}
-
-.journey-all-card dt {
-  font-size: var(--t-micro);
+.comp-mobile-tag {
+  display: none;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--on-dark-muted);
 }
 
-.journey-all-card dd {
-  margin: 3px 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--on-dark-body);
-}
-
-/* Two bottom cards (Print 1: Como você acompanha + Como o paciente é tratado) */
-.journey-bottom-pair {
-  margin-top: 24px;
+.comp-cell-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  align-items: start;
+  font-size: 1rem;
+  line-height: 1.48;
 }
 
-.pair-card {
+.comp-cell-medcall .comp-cell-inner {
+  font-weight: 700;
+}
+
+.comp-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+
+.comp-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.comp-icon-alert {
+  background: #f5d8da;
+}
+
+.comp-icon-alert svg {
+  stroke: #8f1d24;
+}
+
+.comp-icon-medcall {
+  background: var(--grad-fin-diag);
+}
+
+.comp-icon-medcall svg {
+  stroke: var(--petrol);
+}
+
+/* ==========================================================================
+   03 · Um projeto para estruturar a jornada (Dark, 5 Pillars)
+   ========================================================================== */
+.project-duration {
+  margin: 0;
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--green-text);
+  letter-spacing: 0.02em;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pillar-card {
+  grid-column: span 2;
   border-radius: var(--r-xl);
-  padding: clamp(24px, 3vw, 34px);
+  padding: clamp(24px, 2.8vw, 34px);
   display: grid;
-  gap: 10px;
+  gap: 12px;
+  align-content: start;
   position: relative;
   overflow: hidden;
 }
 
-.pair-card-dark {
+.pillar-card-featured {
+  grid-column: span 3;
+}
+
+.pillar-card-dark {
   background: var(--petrol);
-  border: 1px solid rgba(66, 208, 165, 0.25);
+  border: 1px solid rgba(66, 208, 165, 0.24);
   color: #ffffff;
 }
 
-.pair-card-dark::after {
+.pillar-card-dark::after {
   content: "";
   position: absolute;
   inset-inline: 0;
@@ -1313,32 +1142,65 @@ h4 {
   background: var(--grad-fin-border);
 }
 
-.pair-card-dark .eyebrow {
+.pillar-num {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: var(--track-eyebrow);
   color: var(--green-text);
+  font-variant-numeric: tabular-nums;
 }
 
-.pair-card-dark p {
+.pillar-card h3 {
+  font-size: clamp(1.2rem, 1.05rem + 0.4vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.pillar-card p {
   margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
   color: var(--on-dark-body);
 }
 
-.pair-card-green {
+.pillar-card-green {
   background: var(--green-solid);
   color: var(--petrol);
 }
 
-.pair-card-green .eyebrow {
+.pillar-card-green .pillar-num {
   color: var(--petrol);
-  opacity: 0.85;
+  opacity: 0.82;
 }
 
-.pair-card-green h3 {
+.pillar-card-green h3 {
   color: var(--petrol);
 }
 
-.pair-card-green p {
-  margin: 0;
+.pillar-card-green p {
   color: #03262c;
+}
+
+.project-footer-note {
+  margin-top: 24px;
+  padding: clamp(20px, 2.6vw, 28px);
+  border-radius: var(--r-xl);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-dark);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.project-footer-note p {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.4;
+  color: #ffffff;
+  font-weight: 700;
 }
 
 /* ==========================================================================
@@ -1437,107 +1299,7 @@ h4 {
 }
 
 /* ==========================================================================
-   05 · Para quem é (Dark, Asymmetric Filter)
-   ========================================================================== */
-.fit-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 18px;
-}
-
-.fit-col {
-  border-radius: var(--r-xl);
-  padding: clamp(26px, 3.2vw, 40px);
-  display: grid;
-  gap: 20px;
-  align-content: start;
-}
-
-.fit-yes {
-  background: var(--petrol);
-  border: 1px solid rgba(115, 225, 120, 0.32);
-}
-
-.fit-yes .eyebrow {
-  color: var(--green-text);
-}
-
-.fit-no {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--line-dark);
-}
-
-.fit-no .eyebrow {
-  color: var(--on-dark-muted);
-}
-
-.fit-col ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-}
-
-.fit-col li {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 14px;
-  align-items: start;
-  padding: 16px 0;
-  border-top: 1px solid var(--line-dark);
-  font-size: 1.0625rem;
-  line-height: 1.45;
-}
-
-.fit-col li:first-child {
-  border-top: 0;
-  padding-top: 4px;
-}
-
-.fit-yes li {
-  color: #ffffff;
-}
-
-.fit-no li {
-  color: var(--on-dark-body);
-}
-
-.fit-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-}
-
-.fit-mark svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.fit-mark-yes {
-  background: var(--grad-fin-diag);
-}
-
-.fit-mark-yes svg {
-  stroke: var(--petrol);
-}
-
-.fit-mark-no {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--line-dark);
-}
-
-.fit-mark-no svg {
-  stroke: var(--on-dark-muted);
-}
-
-/* ==========================================================================
-   06 · Prova (Light, 2 Real Video Cards + Hospitals + Interactive Report)
+   05 · Provas (Dark, 2 Real Video Cards + Portal 24h + Sócias)
    ========================================================================== */
 .cases-grid {
   display: grid;
@@ -1550,8 +1312,8 @@ h4 {
   overflow: hidden;
   background: var(--petrol);
   color: #ffffff;
-  border: 1px solid rgba(2, 34, 40, 0.14);
-  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(115, 225, 120, 0.22);
+  box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.7);
 }
 
 .case-card-horizontal {
@@ -1655,69 +1417,26 @@ h4 {
   }
 }
 
-/* Hospitals + Report Preview strip */
-.proof-strip {
+/* Portal 24h showcase inside Provas */
+.portal-showcase {
   margin-top: 24px;
-  display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: 18px;
-  align-items: stretch;
 }
 
-.hospitals-card {
-  background: #ffffff;
-  border: 1px solid var(--line-light);
-  border-radius: var(--r-xl);
-  padding: 26px;
-  display: grid;
-  gap: 16px;
-  align-content: start;
-  box-shadow: var(--shadow-card);
-}
-
-.hospitals-card h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-dark);
-}
-
-.hospitals-card p {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--body-dark);
-}
-
-.hospital-slots {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.hospital-slot {
-  min-height: 58px;
-  padding: 10px 12px;
-  border-radius: var(--r-md);
-  border: 1px dashed var(--line-light-2);
-  background: var(--paper);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  font-size: var(--t-micro);
-  font-weight: 700;
-  color: var(--muted-dark);
-}
-
-/* Interactive Report Preview */
+/* Interactive Report Preview (light card on dark section) */
 .report-card {
   background: #ffffff;
+  color: var(--text-dark);
   border: 1px solid var(--line-light);
   border-radius: var(--r-xl);
   padding: 26px;
   display: grid;
   gap: 16px;
   align-content: start;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-form);
+}
+
+.report-card .micro {
+  color: var(--muted-dark);
 }
 
 .report-head {
@@ -1846,12 +1565,15 @@ h4 {
 }
 
 /* ==========================================================================
-   07 · Quem está por trás (Dark, Founders)
+   Founders Band inside Provas (Dark)
    ========================================================================== */
-.founders-grid {
+.founders-band {
+  margin-top: clamp(48px, 6vw, 72px);
+  padding-top: clamp(40px, 5vw, 56px);
+  border-top: 1px solid var(--line-dark);
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(28px, 5vw, 72px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 64px);
   align-items: center;
 }
 
@@ -2355,11 +2077,9 @@ h4 {
   }
 
   .hero-grid,
-  .proof-strip,
-  .founders-grid,
+  .founders-band,
   .faq-grid,
-  .final-grid,
-  .fit-grid {
+  .final-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2367,8 +2087,13 @@ h4 {
     position: static;
   }
 
-  .journey-tabs {
+  .pillars-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pillar-card,
+  .pillar-card-featured {
+    grid-column: span 1;
   }
 
   .start-steps {
@@ -2381,18 +2106,6 @@ h4 {
 
   .hero-glow {
     display: none;
-  }
-}
-
-@media (max-width: 860px) {
-  .journey-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-
-  .journey-all-grid,
-  .journey-bottom-pair {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -2417,10 +2130,6 @@ h4 {
   .sec-head {
     gap: 12px;
     margin-bottom: 20px;
-  }
-
-  #jornada .sec-head {
-    margin-bottom: 12px;
   }
 
   .h2 {
@@ -2490,101 +2199,77 @@ h4 {
     gap: 10px;
   }
 
-  /* A dor compacta */
-  .pain-item {
-    padding: 18px 18px;
-    gap: 6px;
+  /* Bloco 2: Comparativo empilhado por linha no mobile */
+  .comp-wrap {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
   }
 
-  .pain-top {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
-
-  .pain-item h3 {
-    font-size: 1.08rem;
-  }
-
-  .pain-item p {
-    font-size: 0.9375rem;
-  }
-
-  /* Jornada: tabs horizontais em 1 linha rolável no mobile */
-  .journey-toolbar {
-    margin-bottom: 14px;
-    gap: 10px;
-  }
-
-  .journey-tabs {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 8px;
-    margin-bottom: 14px;
-    padding-bottom: 4px;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  .journey-tabs::-webkit-scrollbar {
+  .comp-head {
     display: none;
   }
 
-  .journey-tab {
-    flex: 0 0 auto;
-    min-height: 46px;
-    padding: 8px 14px;
-    border-radius: var(--r-pill);
-    scroll-snap-align: start;
+  .comp-rows {
+    gap: 12px;
   }
 
-  .journey-tab-num {
-    width: 22px;
-    height: 22px;
-    font-size: 0.75rem;
-    border-radius: 50%;
+  .comp-row {
+    grid-template-columns: 1fr;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid var(--line-light);
+    box-shadow: var(--shadow-card);
   }
 
-  .journey-tab-label {
-    font-size: 0.875rem;
-    white-space: nowrap;
+  .comp-row + .comp-row .comp-cell-alert,
+  .comp-row + .comp-row .comp-cell-medcall {
+    border-top: 0;
   }
 
-  .journey-panel {
-    padding: 18px 16px;
-    gap: 14px;
-  }
-
-  .journey-panel-head {
-    padding-bottom: 12px;
-    gap: 10px;
-  }
-
-  .journey-panel-nav {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .journey-nav-btn {
-    padding: 0 10px;
-    font-size: 0.8125rem;
-  }
-
-  .journey-row {
+  .comp-cell {
     padding: 14px 16px;
   }
 
-  .journey-row p {
-    font-size: 0.95rem;
+  .comp-mobile-tag {
+    display: block;
   }
 
-  .pair-card {
+  .comp-cell-alert .comp-mobile-tag {
+    color: #8f1d24;
+  }
+
+  .comp-cell-medcall .comp-mobile-tag {
+    color: var(--lime);
+  }
+
+  .comp-cell-inner {
+    font-size: 0.9375rem;
+  }
+
+  /* Bloco 3: 5 pilares em 1 coluna compacta */
+  .pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .pillar-card {
     padding: 20px 18px;
+    gap: 8px;
   }
 
-  /* Como começa: lista vertical compacta */
+  .project-footer-note {
+    padding: 20px 18px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .project-footer-note .btn {
+    width: 100%;
+  }
+
+  /* Bloco 4: Como começa em lista vertical compacta */
   .start-rail {
     display: none;
   }
@@ -2620,18 +2305,7 @@ h4 {
     width: 100%;
   }
 
-  /* Para quem é compacto */
-  .fit-col {
-    padding: 20px 18px;
-    gap: 12px;
-  }
-
-  .fit-col li {
-    padding: 12px 0;
-    font-size: 0.98rem;
-  }
-
-  /* Prova compacta no mobile */
+  /* Bloco 5: Provas + Portal + Sócias no mobile */
   .case-card-horizontal {
     grid-template-columns: 88px minmax(0, 1fr);
     gap: 14px;
@@ -2652,7 +2326,6 @@ h4 {
     line-height: 1.45;
   }
 
-  .hospitals-card,
   .report-card {
     padding: 18px 16px;
   }
@@ -2673,7 +2346,6 @@ h4 {
     white-space: nowrap;
   }
 
-  /* Quem está por trás: alinhadas lado a lado */
   .founders-pics {
     gap: 12px;
   }
@@ -2687,10 +2359,10 @@ h4 {
   }
 
   .founders-copy {
-    gap: 14px;
+    gap: 12px;
   }
 
-  /* FAQ compacto */
+  /* Bloco 6: FAQ compacto */
   .qa-btn {
     padding: 16px 0;
     min-height: 54px;
@@ -2701,7 +2373,7 @@ h4 {
     padding-bottom: 18px;
   }
 
-  /* Chamada final & Footer */
+  /* Bloco 7: Chamada final & Footer */
   .next-steps-list li {
     padding: 12px 14px;
   }
@@ -2720,13 +2392,8 @@ h4 {
 }
 
 @media (max-width: 600px) {
-  .form-row-2,
-  .pain-grid {
+  .form-row-2 {
     grid-template-columns: 1fr;
-  }
-
-  .hospital-slots {
-    grid-template-columns: 1fr 1fr;
   }
 
   .report-row {
