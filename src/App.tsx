@@ -13,6 +13,7 @@ import {
 import { PrivacyModal } from "./components/PrivacyModal";
 import { ReportPreview } from "./components/ReportPreview";
 import { SurgicalJourney } from "./components/SurgicalJourney";
+import { VideoModal, type ActiveVideo } from "./components/VideoModal";
 import {
   FIT_CRITERIA,
   ONBOARDING_STEPS,
@@ -20,51 +21,68 @@ import {
   TESTIMONIAL_SLOTS,
   type TestimonialSlot,
 } from "./config/content";
+import { asset } from "./lib/asset";
 import { useMotion } from "./motion/useMotion";
 
-function TestimonialCard({ slot }: { slot: TestimonialSlot }) {
-  const [expanded, setExpanded] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const hasVideo = Boolean(slot.videoSrc);
+function TestimonialCard({
+  slot,
+  onOpenVideo,
+}: {
+  slot: TestimonialSlot;
+  onOpenVideo: (video: ActiveVideo) => void;
+}) {
+  const src = asset(slot.videoSrc);
+  const poster = asset(slot.posterSrc);
 
   return (
-    <article className="case-card">
-      <div className="case-media">
-        {playing && hasVideo ? (
-          <video src={slot.videoSrc} controls playsInline autoPlay width={480} height={300} />
-        ) : (
-          <button
-            type="button"
-            className="case-media-btn"
-            aria-expanded={expanded}
-            aria-label={`Abrir depoimento de ${slot.label}`}
-            onClick={() => {
-              if (hasVideo) setPlaying(true);
-              else setExpanded((prev) => !prev);
-            }}
-          >
-            <span className="case-chip">{slot.label}</span>
-            <span className="case-play-row">
-              <span className="case-play-circle" aria-hidden="true">
-                <PlayIcon />
-              </span>
-              <span>Vídeo ou frase do médico</span>
-            </span>
-          </button>
-        )}
-      </div>
+    <article className="case-card case-card-horizontal">
+      <button
+        type="button"
+        className="case-thumb-9x16"
+        aria-label={`Assistir depoimento em vídeo de ${slot.doctorName}`}
+        onClick={() =>
+          onOpenVideo({
+            title: slot.doctorName,
+            subtitle: slot.specialtyCrm,
+            src,
+            poster,
+          })
+        }
+      >
+        <img
+          src={poster}
+          alt={slot.doctorName}
+          width={720}
+          height={1280}
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="case-play-circle" aria-hidden="true">
+          <PlayIcon />
+        </span>
+      </button>
 
       <div className="case-body">
+        <span className="case-chip">{slot.label}</span>
         <div>
           <h3>{slot.doctorName}</h3>
           <div className="case-meta">{slot.specialtyCrm}</div>
         </div>
         <p className="case-quote">{slot.quote}</p>
-        {expanded && !hasVideo && (
-          <div className="slot-status" role="status">
-            Slot aguardando arquivo de vídeo ou frase aprovada pelo médico.
-          </div>
-        )}
+        <button
+          type="button"
+          className="case-watch-btn"
+          onClick={() =>
+            onOpenVideo({
+              title: slot.doctorName,
+              subtitle: slot.specialtyCrm,
+              src,
+              poster,
+            })
+          }
+        >
+          Assistir depoimento completo
+        </button>
       </div>
     </article>
   );
@@ -73,6 +91,7 @@ function TestimonialCard({ slot }: { slot: TestimonialSlot }) {
 export function App() {
   useMotion();
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [activeVideo, setActiveVideo] = useState<ActiveVideo | null>(null);
 
   return (
     <>
@@ -97,7 +116,7 @@ export function App() {
               </p>
 
               <div className="hero-enter hero-enter-d2">
-                <HeroVideoSlot />
+                <HeroVideoSlot onOpenVideo={setActiveVideo} />
               </div>
             </div>
 
@@ -242,7 +261,11 @@ export function App() {
 
             <div className="cases-grid">
               {TESTIMONIAL_SLOTS.map((slot) => (
-                <TestimonialCard key={slot.id} slot={slot} />
+                <TestimonialCard
+                  key={slot.id}
+                  slot={slot}
+                  onOpenVideo={setActiveVideo}
+                />
               ))}
             </div>
 
@@ -276,7 +299,7 @@ export function App() {
               <figure className="founder-card">
                 <div className="founder-photo-wrap">
                   <img
-                    src="/assets/img/sarah.jpg"
+                    src={asset("assets/img/sarah.jpg")}
                     alt="Sarah Maia, fundadora da MedCall"
                     width={800}
                     height={1245}
@@ -293,7 +316,7 @@ export function App() {
               <figure className="founder-card">
                 <div className="founder-photo-wrap">
                   <img
-                    src="/assets/img/danila.jpg"
+                    src={asset("assets/img/danila.jpg")}
                     alt="Danila Maia, cofundadora da MedCall"
                     width={800}
                     height={1200}
@@ -407,7 +430,7 @@ export function App() {
             <footer className="site-footer">
               <div className="footer-brand">
                 <img
-                  src="/assets/img/logo-medcall-white.png"
+                  src={asset("assets/img/logo-medcall-white.png")}
                   alt="MedCall Concierge Médica"
                   width={126}
                   height={28}
@@ -444,6 +467,7 @@ export function App() {
       </div>
 
       <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+      <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
     </>
   );
 }

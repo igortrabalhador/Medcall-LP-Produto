@@ -1,82 +1,70 @@
-import { useState } from "react";
 import { CLIENT_CONFIG } from "../config/content";
+import { asset } from "../lib/asset";
 import { PlayIcon } from "./Icons";
+import type { ActiveVideo } from "./VideoModal";
 
-export function HeroVideoSlot() {
-  const [slotNoticeOpen, setSlotNoticeOpen] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const hasVideo = Boolean(CLIENT_CONFIG.heroVideoSrc);
+interface HeroVideoSlotProps {
+  onOpenVideo: (video: ActiveVideo) => void;
+}
 
-  const handlePlay = () => {
-    if (hasVideo) {
-      setPlaying(true);
-    } else {
-      setSlotNoticeOpen((prev) => !prev);
-    }
-  };
+export function HeroVideoSlot({ onOpenVideo }: HeroVideoSlotProps) {
+  const src = asset(CLIENT_CONFIG.heroVideoSrc);
+  const poster = asset(CLIENT_CONFIG.heroVideoPoster);
 
   return (
-    <div className="video-slot">
-      <div className="video-frame">
-        {playing && hasVideo ? (
-          <video
-            src={CLIENT_CONFIG.heroVideoSrc}
-            controls
-            playsInline
-            autoPlay
-            width={640}
-            height={360}
-          />
-        ) : (
+    <div className="hero-video-card">
+      <button
+        type="button"
+        className="hero-video-thumb"
+        aria-label={`Assistir depoimento em vídeo de ${CLIENT_CONFIG.heroVideoDoctor}`}
+        onClick={() =>
+          onOpenVideo({
+            title: CLIENT_CONFIG.heroVideoDoctor,
+            subtitle: `Depoimento real · ${CLIENT_CONFIG.heroVideoDuration}`,
+            src,
+            poster,
+          })
+        }
+      >
+        <img
+          src={poster}
+          alt={CLIENT_CONFIG.heroVideoDoctor}
+          width={720}
+          height={1280}
+          fetchPriority="high"
+          decoding="async"
+        />
+        <span className="hero-video-play" aria-hidden="true">
+          <PlayIcon />
+        </span>
+      </button>
+
+      <div className="hero-video-info">
+        <div className="hero-video-meta">
+          <span className="video-tag">Depoimento real</span>
+          <span className="video-duration">{CLIENT_CONFIG.heroVideoDuration}</span>
+        </div>
+
+        <p className="hero-video-quote">{CLIENT_CONFIG.heroVideoQuote}</p>
+
+        <div className="hero-video-footer">
+          <span className="hero-video-doctor">{CLIENT_CONFIG.heroVideoDoctor}</span>
           <button
             type="button"
-            className="video-trigger"
-            aria-expanded={slotNoticeOpen}
-            aria-label="Reproduzir vídeo de depoimento do médico (45 a 60 segundos, com legenda)"
-            onClick={handlePlay}
+            className="hero-video-cta"
+            onClick={() =>
+              onOpenVideo({
+                title: CLIENT_CONFIG.heroVideoDoctor,
+                subtitle: `Depoimento real · ${CLIENT_CONFIG.heroVideoDuration}`,
+                src,
+                poster,
+              })
+            }
           >
-            <img
-              className="video-watermark"
-              src="/assets/img/logo-medcall-mark.png"
-              alt=""
-              width={120}
-              height={240}
-              aria-hidden="true"
-            />
-            <div className="video-top-row">
-              <span className="video-tag">Depoimento com legenda</span>
-              <span className="video-duration">45 a 60 s</span>
-            </div>
-
-            <div className="video-center">
-              <span className="video-play-circle" aria-hidden="true">
-                <PlayIcon />
-              </span>
-              <div>
-                <div className="video-title">Vídeo de depoimento do médico</div>
-                <div className="video-sub">45 a 60 s, com legenda</div>
-              </div>
-            </div>
-
-            <div className="video-capa">
-              <span>{CLIENT_CONFIG.heroVideoDoctor}</span>
-              <span>Capa do vídeo</span>
-            </div>
-          </button>
-        )}
-      </div>
-
-      {slotNoticeOpen && !hasVideo && (
-        <div className="video-slot-note" role="status">
-          <span>
-            Espaço reservado para o vídeo real do médico (45 a 60 s, legendado, com nome,
-            especialidade e CRM na capa).
-          </span>
-          <button type="button" onClick={() => setSlotNoticeOpen(false)}>
-            Fechar aviso
+            Assistir depoimento
           </button>
         </div>
-      )}
+      </div>
     </div>
   );
 }

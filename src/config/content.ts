@@ -11,8 +11,10 @@ export interface TestimonialSlot {
   label: string;
   doctorName: string;
   specialtyCrm: string;
+  duration: string;
   quote: string;
   videoSrc: string;
+  posterSrc: string;
 }
 
 export interface ReportCase {
@@ -33,12 +35,16 @@ export interface FaqItem {
 
 /**
  * Configuracao de integracao do formulario e midias reais.
- * Preencha as URLs quando os arquivos e o webhook estiverem prontos.
+ * Preencha `formWebhookUrl` quando o endpoint do CRM estiver pronto.
  */
 export const CLIENT_CONFIG = {
   formWebhookUrl: "",
-  heroVideoSrc: "",
-  heroVideoDoctor: "Nome, especialidade e CRM na capa",
+  heroVideoSrc: "assets/video/dr-joao-pedro-andrade.mp4",
+  heroVideoPoster: "assets/img/poster-joao-pedro.jpg",
+  heroVideoDoctor: "Dr. João Pedro Andrade · Urologista",
+  heroVideoQuote:
+    "\"Conferir plano de saúde, autorização, agendamento... A Medcall assumiu essa rotina e me devolveu tempo com a minha família.\"",
+  heroVideoDuration: "1m36s · com legenda",
 };
 
 export const NAV_LINKS = [
@@ -213,28 +219,26 @@ export const FIT_CRITERIA = {
 
 export const TESTIMONIAL_SLOTS: TestimonialSlot[] = [
   {
-    id: "medico-1",
-    label: "Médico 1",
-    doctorName: "Depoimento em vídeo ou frase",
-    specialtyCrm: "Especialidade e CRM aguardando inserção",
-    quote: "Espaço reservado para depoimento real de cirurgião cliente com autorização de uso.",
-    videoSrc: "",
+    id: "dr-joao-pedro",
+    label: "Depoimento em vídeo · 1m36s",
+    doctorName: "Dr. João Pedro Andrade",
+    specialtyCrm: "Urologista · Parceiro MedCall",
+    duration: "1m36s",
+    quote:
+      "\"Conferir plano de saúde, situação de autorização e gestão da agenda me demandava muito tempo. A Medcall aliviou essas obrigações mantendo a qualidade com meus pacientes.\"",
+    videoSrc: "assets/video/dr-joao-pedro-andrade.mp4",
+    posterSrc: "assets/img/poster-joao-pedro.jpg",
   },
   {
-    id: "medico-2",
-    label: "Médico 2",
-    doctorName: "Depoimento em vídeo ou frase",
-    specialtyCrm: "Especialidade e CRM aguardando inserção",
-    quote: "Espaço reservado para depoimento real de cirurgião cliente com autorização de uso.",
-    videoSrc: "",
-  },
-  {
-    id: "medico-3",
-    label: "Médico 3",
-    doctorName: "Depoimento em vídeo ou frase",
-    specialtyCrm: "Especialidade e CRM aguardando inserção",
-    quote: "Espaço reservado para depoimento real de cirurgião cliente com autorização de uso.",
-    videoSrc: "",
+    id: "dr-ricardo-freitas",
+    label: "Depoimento em vídeo · 1m14s",
+    doctorName: "Dr. Ricardo Freitas",
+    specialtyCrm: "Urologista · Parceiro MedCall",
+    duration: "1m14s",
+    quote:
+      "\"Eu tinha agenda e relação com pacientes desorganizadas. Hoje a Medcall organizou tudo, beneficiando minha agenda, meus pacientes e minha qualidade de vida.\"",
+    videoSrc: "assets/video/dr-ricardo-freitas.mp4",
+    posterSrc: "assets/img/poster-ricardo-freitas.jpg",
   },
 ];
 

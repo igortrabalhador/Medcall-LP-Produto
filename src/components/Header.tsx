@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NAV_LINKS } from "../config/content";
+import { asset } from "../lib/asset";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,7 +35,7 @@ export function Header() {
           <div className="hdr-bar">
             <a className="hdr-logo" href="#topo" aria-label="MedCall, voltar ao topo">
               <img
-                src="/assets/img/logo-medcall-white.png"
+                src={asset("assets/img/logo-medcall-white.png")}
                 alt="MedCall Concierge Médica"
                 width={140}
                 height={32}
@@ -85,7 +86,7 @@ export function Header() {
             <div>
               <div className="mob-drawer-top">
                 <img
-                  src="/assets/img/logo-medcall-white.png"
+                  src={asset("assets/img/logo-medcall-white.png")}
                   alt="MedCall Concierge Médica"
                   width={126}
                   height={28}
