@@ -10,7 +10,7 @@ import {
   SectionBadge,
 } from "./components/Icons";
 import { PrivacyModal } from "./components/PrivacyModal";
-import { ReportPreview } from "./components/ReportPreview";
+import { PortalShowcase } from "./components/PortalShowcase";
 import { VideoModal, type ActiveVideo } from "./components/VideoModal";
 import {
   ONBOARDING_STEPS,
@@ -235,8 +235,8 @@ export function App() {
               ))}
             </div>
 
-            <div className="portal-showcase">
-              <ReportPreview />
+            <div className="portal-showcase" id="portal">
+              <PortalShowcase />
             </div>
 
             <div className="founders-band">

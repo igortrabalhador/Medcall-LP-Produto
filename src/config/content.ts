@@ -22,14 +22,6 @@ export interface TestimonialSlot {
   posterSrc: string;
 }
 
-export interface ReportCase {
-  id: string;
-  stage: string;
-  status: "autorizacao" | "pendencia" | "confirmada";
-  statusLabel: string;
-  nextAction: string;
-}
-
 export interface FaqItem {
   id: string;
   question: string;
@@ -46,6 +38,9 @@ export const CLIENT_CONFIG = {
   heroVideoQuote:
     "\"Conferir plano de saúde, autorização, agendamento... A Medcall assumiu essa rotina e me devolveu tempo com a minha família.\"",
   heroVideoDuration: "1m36s · com legenda",
+  portalVideoSrc: "assets/video/portal-medcall.mp4",
+  portalVideoPoster: "assets/img/poster-portal-medcall.jpg",
+  portalVideoDuration: "1m00s",
 };
 
 export const NAV_LINKS = [
@@ -196,37 +191,6 @@ export const TESTIMONIAL_SLOTS: TestimonialSlot[] = [
       "\"Eu tinha agenda e relação com pacientes desorganizadas. Hoje a Medcall organizou tudo, beneficiando minha agenda, meus pacientes e minha qualidade de vida.\"",
     videoSrc: "assets/video/dr-ricardo-freitas.mp4",
     posterSrc: "assets/img/poster-ricardo-freitas.jpg",
-  },
-];
-
-export const SAMPLE_REPORT_CASES: ReportCase[] = [
-  {
-    id: "Paciente #01",
-    stage: "Etapa 3 · Autorização",
-    status: "autorizacao",
-    statusLabel: "Em autorização",
-    nextAction: "Cobrança de retorno agendada junto à operadora",
-  },
-  {
-    id: "Paciente #02",
-    stage: "Etapa 2 · Documentos e exames",
-    status: "pendencia",
-    statusLabel: "Com pendência",
-    nextAction: "Aguardando envio do risco cirúrgico pelo paciente",
-  },
-  {
-    id: "Paciente #03",
-    stage: "Etapa 5 · Pré-operatório",
-    status: "confirmada",
-    statusLabel: "Confirmada",
-    nextAction: "Guia liberada, orientações pré-operatórias enviadas",
-  },
-  {
-    id: "Paciente #04",
-    stage: "Etapa 4 · Agendamento",
-    status: "confirmada",
-    statusLabel: "Confirmada",
-    nextAction: "Horário reservado no hospital e paciente confirmado",
   },
 ];
 
