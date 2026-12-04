@@ -1809,6 +1809,7 @@ h4 {
   place-items: center;
   font-size: 0.8125rem;
   font-weight: 700;
+  line-height: 1;
 }
 
 .next-steps-list strong {
@@ -1817,7 +1818,7 @@ h4 {
   font-size: 0.95rem;
 }
 
-.next-steps-list span {
+.next-steps-list li > div > span {
   display: block;
   color: var(--on-dark-body);
   font-size: var(--t-small);
