@@ -1463,17 +1463,6 @@ h4 {
   max-width: 60ch;
 }
 
-.portal-pill {
-  padding: 6px 12px;
-  border-radius: var(--r-pill);
-  background: rgba(66, 208, 165, 0.12);
-  border: 1px solid rgba(115, 225, 120, 0.3);
-  color: var(--green-text);
-  font-size: var(--t-micro);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .portal-video-stage {
   position: relative;
   width: 100%;

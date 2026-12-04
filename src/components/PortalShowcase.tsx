@@ -59,9 +59,6 @@ export function PortalShowcase() {
             dúvidas com a Cora a qualquer momento.
           </p>
         </div>
-        <span className="portal-pill">
-          Apresentação · {CLIENT_CONFIG.portalVideoDuration}
-        </span>
       </div>
 
       <div className="portal-video-stage">
