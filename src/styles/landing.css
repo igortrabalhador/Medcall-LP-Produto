@@ -221,7 +221,11 @@ h4 {
   display: grid;
   gap: 18px;
   max-width: 820px;
-  margin-bottom: clamp(40px, 5vw, 64px);
+  margin-bottom: clamp(28px, 3.4vw, 44px);
+}
+
+#jornada .sec-head {
+  margin-bottom: 18px;
 }
 
 /* MedCall Signature Section Badge */
@@ -2412,7 +2416,11 @@ h4 {
 
   .sec-head {
     gap: 12px;
-    margin-bottom: 26px;
+    margin-bottom: 20px;
+  }
+
+  #jornada .sec-head {
+    margin-bottom: 12px;
   }
 
   .h2 {
