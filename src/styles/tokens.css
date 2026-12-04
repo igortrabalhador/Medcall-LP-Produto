@@ -1,0 +1,105 @@
+/* ==========================================================================
+   MedCall Design System Tokens
+   Base: Raisin Black #2C2F3D, Mantis #79CF70, Corn Blue #5A95EC, White #FFFFFF
+   Linha visual: Dark Petroleum (#03060B -> #022B31) + Esmeralda/Lima (#42D0A5 -> #ADF544)
+   Tipografia: SF Pro Display (Regular 400 + Bold 700)
+   ========================================================================== */
+
+@font-face {
+  font-family: "SF Pro Display";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/assets/fonts/SFProDisplay-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "SF Pro Display";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/assets/fonts/SFProDisplay-Bold.woff2") format("woff2");
+}
+
+:root {
+  /* ---- Brand Core & Financial/Product Line ---- */
+  --ink: #03060b;
+  --raisin-black: #2c2f3d;
+  --teal: #022b31;
+  --teal-lite: #02343b;
+  --petrol: #022228;
+  --emerald: #42d0a5;
+  --lime: #adf544;
+  --lime-vivid: #c8f03c;
+  --green-solid: #58dd8b;
+  --green-text: #73e178;
+  --corn-blue: #5a95ec;
+
+  /* ---- Accessible Contrast Tokens on Light (#FDFDFD / #F7F8FB) ---- */
+  --green-deep: #185c37;
+  --green-soft-bg: #ebf8ef;
+  --green-soft-border: #8ac99d;
+  --text-dark: #022228;
+  --body-dark: #374051;
+  --muted-dark: #4f586b;
+  --paper: #f7f8fb;
+  --paper-2: #eef0f5;
+  --line-light: #d5dae3;
+  --line-light-2: #aeb6c4;
+
+  /* ---- Accessible Contrast Tokens on Dark (#03060B / #022228) ---- */
+  --on-dark: #ffffff;
+  --on-dark-body: #d2d8e3;
+  --on-dark-muted: #9aa6b8;
+  --line-dark: rgba(255, 255, 255, 0.14);
+  --line-dark-strong: rgba(255, 255, 255, 0.26);
+
+  /* ---- Status ---- */
+  --danger: #b4232c;
+  --danger-on-dark: #ff8e94;
+  --danger-bg: #fdeeee;
+  --warning: #8a5600;
+  --warning-bg: #fef4dd;
+
+  /* ---- Brand Gradients ---- */
+  --grad-fin: linear-gradient(90deg, #42d0a5 0%, #adf544 100%);
+  --grad-fin-diag: linear-gradient(135deg, #42d0a5 0%, #adf544 100%);
+  --grad-fin-border: linear-gradient(135deg, #42d0a5 0%, #c8f03c 100%);
+  --grad-on-light: linear-gradient(90deg, #116b4e 0%, #1d6428 100%);
+  --bg-dark: radial-gradient(120% 90% at 78% 25%, #02343b 0%, #03060b 68%);
+  --bg-dark-flat: linear-gradient(135deg, #03060b 0%, #022b31 100%);
+  --bg-light: linear-gradient(135deg, #fdfdfd 0%, #e9ebf0 100%);
+
+  /* ---- Typography Scale ---- */
+  --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  --t-display: clamp(2.15rem, 1.45rem + 2.3vw, 3.45rem);
+  --t-h2: clamp(1.85rem, 1.3rem + 2.1vw, 3.15rem);
+  --t-h3: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+  --t-lede: clamp(1.0625rem, 1rem + 0.22vw, 1.2rem);
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-micro: 0.75rem;
+  --track-eyebrow: 0.14em;
+
+  /* ---- Radii & Spacing ---- */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --container: 1240px;
+
+  /* ---- Motion Curves (Emil / Apple Standards) ---- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-color: ease;
+
+  /* ---- Shadows ---- */
+  --shadow-card: 0 24px 60px -36px rgba(44, 47, 61, 0.26);
+  --shadow-form: 0 40px 90px -40px rgba(0, 0, 0, 0.65);
+  --shadow-green: 0 14px 34px -14px rgba(66, 208, 165, 0.65);
+
+  color-scheme: light;
+}
