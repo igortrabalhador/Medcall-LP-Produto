@@ -34,20 +34,21 @@ function TestimonialCard({
   const src = asset(slot.videoSrc);
   const poster = asset(slot.posterSrc);
 
+  const openModal = () =>
+    onOpenVideo({
+      title: slot.doctorName,
+      subtitle: slot.specialtyCrm,
+      src,
+      poster,
+    });
+
   return (
     <article className="case-card case-card-horizontal">
       <button
         type="button"
         className="case-thumb-9x16"
         aria-label={`Assistir depoimento em vídeo de ${slot.doctorName}`}
-        onClick={() =>
-          onOpenVideo({
-            title: slot.doctorName,
-            subtitle: slot.specialtyCrm,
-            src,
-            poster,
-          })
-        }
+        onClick={openModal}
       >
         <img
           src={poster}
@@ -57,31 +58,25 @@ function TestimonialCard({
           loading="lazy"
           decoding="async"
         />
-        <span className="case-play-circle" aria-hidden="true">
+        <span className="thumb-corner-badge" aria-hidden="true">
           <PlayIcon />
+          <span>{slot.duration}</span>
         </span>
       </button>
 
       <div className="case-body">
-        <span className="case-chip">{slot.label}</span>
-        <div>
+        <div className="case-head">
           <h3>{slot.doctorName}</h3>
           <div className="case-meta">{slot.specialtyCrm}</div>
         </div>
         <p className="case-quote">{slot.quote}</p>
         <button
           type="button"
-          className="case-watch-btn"
-          onClick={() =>
-            onOpenVideo({
-              title: slot.doctorName,
-              subtitle: slot.specialtyCrm,
-              src,
-              poster,
-            })
-          }
+          className="case-watch-link"
+          onClick={openModal}
         >
-          Assistir depoimento completo
+          <PlayIcon />
+          <span>Assistir depoimento completo</span>
         </button>
       </div>
     </article>
@@ -143,8 +138,10 @@ export function App() {
             <div className="pain-grid">
               {PAIN_ITEMS.map((item) => (
                 <article className="pain-item" key={item.num}>
-                  <span className="pain-num">{item.num}</span>
-                  <h3>{item.title}</h3>
+                  <div className="pain-top">
+                    <span className="pain-num">{item.num}</span>
+                    <h3>{item.title}</h3>
+                  </div>
                   <p>{item.description}</p>
                 </article>
               ))}

@@ -11,20 +11,21 @@ export function HeroVideoSlot({ onOpenVideo }: HeroVideoSlotProps) {
   const src = asset(CLIENT_CONFIG.heroVideoSrc);
   const poster = asset(CLIENT_CONFIG.heroVideoPoster);
 
+  const openModal = () =>
+    onOpenVideo({
+      title: CLIENT_CONFIG.heroVideoDoctor,
+      subtitle: `Depoimento real · ${CLIENT_CONFIG.heroVideoDuration}`,
+      src,
+      poster,
+    });
+
   return (
-    <div className="hero-video-card">
+    <div className="hero-testimonial">
       <button
         type="button"
-        className="hero-video-thumb"
+        className="hero-testimonial-thumb"
         aria-label={`Assistir depoimento em vídeo de ${CLIENT_CONFIG.heroVideoDoctor}`}
-        onClick={() =>
-          onOpenVideo({
-            title: CLIENT_CONFIG.heroVideoDoctor,
-            subtitle: `Depoimento real · ${CLIENT_CONFIG.heroVideoDuration}`,
-            src,
-            poster,
-          })
-        }
+        onClick={openModal}
       >
         <img
           src={poster}
@@ -34,34 +35,28 @@ export function HeroVideoSlot({ onOpenVideo }: HeroVideoSlotProps) {
           fetchPriority="high"
           decoding="async"
         />
-        <span className="hero-video-play" aria-hidden="true">
+        <span className="thumb-corner-badge" aria-hidden="true">
           <PlayIcon />
+          <span>1:36</span>
         </span>
       </button>
 
-      <div className="hero-video-info">
-        <div className="hero-video-meta">
-          <span className="video-tag">Depoimento real</span>
-          <span className="video-duration">{CLIENT_CONFIG.heroVideoDuration}</span>
-        </div>
+      <div className="hero-testimonial-body">
+        <p className="hero-testimonial-quote">{CLIENT_CONFIG.heroVideoQuote}</p>
 
-        <p className="hero-video-quote">{CLIENT_CONFIG.heroVideoQuote}</p>
+        <div className="hero-testimonial-meta">
+          <span className="hero-testimonial-doctor">
+            <strong>Dr. João Pedro Andrade</strong>
+            <span>Urologista</span>
+          </span>
 
-        <div className="hero-video-footer">
-          <span className="hero-video-doctor">{CLIENT_CONFIG.heroVideoDoctor}</span>
           <button
             type="button"
-            className="hero-video-cta"
-            onClick={() =>
-              onOpenVideo({
-                title: CLIENT_CONFIG.heroVideoDoctor,
-                subtitle: `Depoimento real · ${CLIENT_CONFIG.heroVideoDuration}`,
-                src,
-                poster,
-              })
-            }
+            className="hero-testimonial-link"
+            onClick={openModal}
           >
-            Assistir depoimento
+            <PlayIcon />
+            <span>Assistir depoimento (1m36s)</span>
           </button>
         </div>
       </div>
