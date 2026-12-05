@@ -35,6 +35,7 @@ export function DiagnosticForm({ instanceId, onOpenPrivacy }: DiagnosticFormProp
   const [faturamento, setFaturamento] = useState("");
   const [inicio, setInicio] = useState("");
   const [lgpd, setLgpd] = useState(false);
+  const [website, setWebsite] = useState("");
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -94,6 +95,15 @@ export function DiagnosticForm({ instanceId, onOpenPrivacy }: DiagnosticFormProp
 
     setStatus("submitting");
 
+    if (website.trim() !== "") {
+      setStatus("success");
+      return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const webhookUrl =
+      import.meta.env.VITE_FORM_WEBHOOK_URL?.trim() || CLIENT_CONFIG.formWebhookUrl.trim();
+
     const payload = {
       origem: instanceId,
       nome: nome.trim(),
@@ -103,17 +113,31 @@ export function DiagnosticForm({ instanceId, onOpenPrivacy }: DiagnosticFormProp
       faturamentoMensal: faturamento,
       quandoIniciar: inicio,
       consentimentoLgpd: lgpd,
+      utmSource: params.get("utm_source") ?? "",
+      utmMedium: params.get("utm_medium") ?? "",
+      utmCampaign: params.get("utm_campaign") ?? "",
+      utmContent: params.get("utm_content") ?? "",
+      utmTerm: params.get("utm_term") ?? "",
+      pagina: window.location.href,
+      referrer: document.referrer,
       enviadoEm: new Date().toISOString(),
     };
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+
     try {
-      if (CLIENT_CONFIG.formWebhookUrl) {
-        const res = await fetch(CLIENT_CONFIG.formWebhookUrl, {
+      if (webhookUrl) {
+        const isAppsScript = webhookUrl.includes("script.google.com");
+        const res = await fetch(webhookUrl, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: isAppsScript
+            ? { "Content-Type": "text/plain;charset=utf-8" }
+            : { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(payload),
+          signal: controller.signal,
         });
-        if (!res.ok) {
+        if (!res.ok && res.type !== "opaque") {
           throw new Error("Falha ao registrar solicitação.");
         }
       } else {
@@ -125,6 +149,8 @@ export function DiagnosticForm({ instanceId, onOpenPrivacy }: DiagnosticFormProp
       setSubmitErrorMsg(
         "Não foi possível concluir o envio agora. Tente novamente ou escreva para medcallsolucoes@gmail.com.",
       );
+    } finally {
+      window.clearTimeout(timeoutId);
     }
   };
 
@@ -179,6 +205,19 @@ export function DiagnosticForm({ instanceId, onOpenPrivacy }: DiagnosticFormProp
       </div>
 
       <form className="diag-form" noValidate onSubmit={handleSubmit}>
+        <div className="hp-field" aria-hidden="true">
+          <label htmlFor={id("website")}>Site</label>
+          <input
+            id={id("website")}
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </div>
+
         <div className="field">
           <label htmlFor={id("nome")}>Nome</label>
           <input
@@ -188,6 +227,7 @@ export function DiagnosticForm({ instanceId, onOpenPrivacy }: DiagnosticFormProp
             type="text"
             autoComplete="name"
             placeholder="Dr(a). nome e sobrenome"
+            maxLength={120}
             required
             disabled={status === "submitting"}
             value={nome}
@@ -217,6 +257,7 @@ export function DiagnosticForm({ instanceId, onOpenPrivacy }: DiagnosticFormProp
               inputMode="numeric"
               autoComplete="tel-national"
               placeholder="(00) 00000-0000"
+              maxLength={20}
               required
               disabled={status === "submitting"}
               value={whatsapp}
@@ -243,6 +284,7 @@ export function DiagnosticForm({ instanceId, onOpenPrivacy }: DiagnosticFormProp
               name="especialidade"
               type="text"
               placeholder="Ex.: Ortopedia"
+              maxLength={80}
               required
               disabled={status === "submitting"}
               value={especialidade}

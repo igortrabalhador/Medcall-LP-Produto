@@ -1,0 +1,17 @@
+{
+  "name": "Concierge Cirúrgico Medcall",
+  "short_name": "MedCall",
+  "description": "Você indica a cirurgia e a MedCall conduz a jornada do paciente da indicação ao pós-operatório.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#03060B",
+  "theme_color": "#03060B",
+  "icons": [
+    {
+      "src": "./favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
